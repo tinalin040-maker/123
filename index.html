@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍲 樂廚食玩｜雞湯銷售教育訓練</title>
+<style>
+  :root {
+    --primary: #C8622A;
+    --primary-light: #E8864E;
+    --primary-dark: #9C4A1E;
+    --accent: #F5A623;
+    --accent-light: #FDE8C4;
+    --cream: #FDF6EC;
+    --brown: #5C3317;
+    --text: #3D2B1F;
+    --text-light: #7A5C48;
+    --white: #FFFFFF;
+    --success: #4CAF50;
+    --error: #E53935;
+    --shadow: 0 4px 20px rgba(200,98,42,0.15);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+    color: white;
+    padding: 32px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🍲';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.08;
+    right: -30px;
+    top: -40px;
+  }
+  header h1 { font-size: 2rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px; }
+  header p { font-size: 1rem; opacity: 0.9; margin-bottom: 16px; }
+  .header-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    height: 8px;
+    margin: 16px auto 0;
+    max-width: 400px;
+  }
+  .progress-bar-fill {
+    background: white;
+    height: 8px;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.8rem; margin-top: 6px; opacity: 0.85; }
+
+  /* ===== NAV TABS ===== */
+  .tab-nav {
+    background: white;
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 3px solid var(--accent-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-light);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--primary); background: var(--accent-light); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; background: var(--cream); }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 24px 16px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+  }
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent-light);
+  }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .product-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(200,98,42,0.25); }
+  .product-header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 3rem;
+  }
+  .product-body { padding: 16px; }
+  .product-name { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+  .product-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  .product-tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--accent-light);
+    color: var(--primary-dark);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* ===== QA CARDS ===== */
+  .qa-item {
+    background: white;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .qa-question {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 16px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .qa-question .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .qa-question .arrow { margin-left: auto; transition: transform 0.3s; flex-shrink: 0; }
+  .qa-question.open .arrow { transform: rotate(180deg); }
+  .qa-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .qa-answer.open { max-height: 500px; padding: 16px 20px; }
+  .qa-answer-inner {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .qa-answer-inner .tip {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--brown);
+  }
+  .qa-answer-inner .script {
+    background: #E8F5E9;
+    border-left: 4px solid #4CAF50;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  /* ===== SALES FLOW ===== */
+  .flow-steps { display: flex; flex-direction: column; gap: 12px; }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+  .step-num {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .step-content h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 6px; }
+  .step-content p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  .step-content .example {
+    margin-top: 8px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-wrapper { max-width: 700px; margin: 0 auto; }
+  .quiz-question-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    display: none;
+  }
+  .quiz-question-card.active { display: block; }
+  .quiz-num { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; }
+  .quiz-q-text { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 20px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--cream);
+    border: 2px solid #E0D5CC;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--accent-light); }
+  .quiz-opt.correct { background: #E8F5E9; border-color: #4CAF50; color: #1B5E20; font-weight: 700; }
+  .quiz-opt.wrong { background: #FFEBEE; border-color: #E53935; color: #B71C1C; }
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: #E8F5E9; color: #2E7D32; border-left: 4px solid #4CAF50; }
+  .quiz-feedback.wrong { background: #FFEBEE; color: #C62828; border-left: 4px solid #E53935; }
+  .quiz-nav { display: flex; gap: 12px; margin-top: 16px; }
+  .btn {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .quiz-score {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .score-big { font-size: 3.5rem; font-weight: 900; margin: 16px 0; }
+  .score-msg { font-size: 1.1rem; opacity: 0.9; }
+
+  /* ===== DO / DON'T ===== */
+  .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .dos-donts { grid-template-columns: 1fr; } }
+  .do-card {
+    background: #E8F5E9;
+    border-radius: var(--radius);
+    padding: 18px;
+    border-top: 5px solid #4CAF50;
+  }
+  .dont-card {
+    background: #FFEBEE;
+    border-radius: var(--radius);
+    padding: 18px;
+    border-top: 5px solid #E53935;
+  }
+  .do-card h3 { color: #2E7D32; margin-bottom: 12px; font-size: 1rem; }
+  .dont-card h3 { color: #C62828; margin-bottom: 12px; font-size: 1rem; }
+  .check-item { font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+
+  /* ===== INFO BOXES ===== */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .info-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .info-box .icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .info-box h3 { font-size: 0.95rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 6px; }
+  .info-box p { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  th { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; padding: 12px 16px; font-size: 0.9rem; text-align: left; }
+  td { padding: 12px 16px; font-size: 0.88rem; border-bottom: 1px solid #F0E8E0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: var(--accent-light); }
+
+  /* ===== SCENARIO ===== */
+  .scenario {
+    background: white;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .scenario-header {
+    background: linear-gradient(135deg, #5C3317, var(--primary-dark));
+    color: white;
+    padding: 14px 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dialogue { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { display: flex; gap: 10px; align-items: flex-start; max-width: 85%; }
+  .msg.customer { align-self: flex-start; }
+  .msg.staff { align-self: flex-end; flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .customer .msg-avatar { background: #E3F2FD; }
+  .staff .msg-avatar { background: var(--accent-light); }
+  .msg-bubble {
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .customer .msg-bubble { background: #F5F5F5; border-top-left-radius: 2px; }
+  .staff .msg-bubble { background: linear-gradient(135deg, var(--accent-light), #FDEBD0); border-top-right-radius: 2px; color: var(--brown); }
+  .msg-label { font-size: 0.75rem; color: var(--text-light); margin-bottom: 3px; }
+  .staff .msg-label { text-align: right; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .checklist-item:hover { background: var(--accent-light); }
+  .checklist-item input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+  .checklist-item label { cursor: pointer; font-size: 0.95rem; flex: 1; }
+  .checklist-item.done label { text-decoration: line-through; color: var(--text-light); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.82rem;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>🍲 雞湯銷售教育訓練</h1>
+  <p>樂廚食玩｜第一線員工上線手冊</p>
+  <div class="header-badges">
+    <span class="badge">📦 產品知識</span>
+    <span class="badge">💬 客戶 Q&A</span>
+    <span class="badge">🎯 銷售話術</span>
+    <span class="badge">🎓 情境演練</span>
+    <span class="badge">✅ 小測驗</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">學習進度：0%</div>
+</header>
+
+<!-- TABS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('intro')">🏠 開始前須知</button>
+  <button class="tab-btn" onclick="showTab('product')">🍲 產品認識</button>
+  <button class="tab-btn" onclick="showTab('qa')">❓ 客戶 Q&A</button>
+  <button class="tab-btn" onclick="showTab('sales')">🎯 銷售話術</button>
+  <button class="tab-btn" onclick="showTab('scenario')">🎭 情境演練</button>
+  <button class="tab-btn" onclick="showTab('quiz')">📝 小測驗</button>
+  <button class="tab-btn" onclick="showTab('checklist')">✅ 上線清單</button>
+</nav>
+
+<!-- ===================== INTRO ===================== -->
+<section id="intro" class="section active">
+  <h2 class="section-title">🏠 開始前須知</h2>
+
+  <div class="card">
+    <div class="card-title">👋 歡迎加入樂廚食玩！</div>
+    <p style="line-height:1.8;color:var(--text-light);">
+      本訓練手冊幫助你快速掌握雞湯銷售的核心知識。<br>
+      請依序點擊上方頁籤，完成每個單元的學習，最後通過小測驗即可上線！
+    </p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="icon">📖</div>
+      <h3>Step 1｜產品認識</h3>
+      <p>了解雞湯種類、食材成分、保存方式</p>
+    </div>
+    <div class="info-box">
+      <div class="icon">❓</div>
+      <h3>Step 2｜客戶 Q&A</h3>
+      <p>掌握最常見的客戶問題與標準回覆</p>
+    </div>
+    <div class="info-box">
+      <div class="icon">🎯</div>
+      <h3>Step 3｜銷售話術</h3>
+      <p>學習開場、推薦、成交的完整話術</p>
+    </div>
+    <div class="info-box">
+      <div class="icon">🎭</div>
+      <h3>Step 4｜情境演練</h3>
+      <p>模擬真實客戶對話，熟悉應對技巧</p>
+    </div>
+    <div class="info-box">
+      <div class="icon">📝</div>
+      <h3>Step 5｜小測驗</h3>
+      <p>完成測驗，確認學習成效</p>
+    </div>
+    <div class="info-box">
+      <div class="icon">✅</div>
+      <h3>Step 6｜上線清單</h3>
+      <p>勾選完成所有項目，正式上線！</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-left-color:var(--accent); margin-top:20px;">
+    <div class="card-title">⚠️ 銷售基本守則</div>
+    <div class="dos-donts">
+      <div class="do-card">
+        <h3>✅ 務必做到</h3>
+        <div class="check-item"><span>✔️</span>熱情主動打招呼</div>
+        <div class="check-item"><span>✔️</span>清楚說明產品特色與保存方式</div>
+        <div class="check-item"><span>✔️</span>客戶試喝後主動詢問感受</div>
+        <div class="check-item"><span>✔️</span>遇到不懂的問題先記錄，再確認後回覆</div>
+        <div class="check-item"><span>✔️</span>結帳時確認品項數量無誤</div>
+      </div>
+      <div class="dont-card">
+        <h3>❌ 絕對禁止</h3>
+        <div class="check-item"><span>🚫</span>對產品成分不確定時亂猜</div>
+        <div class="check-item"><span>🚫</span>貶低競品或批評其他品牌</div>
+        <div class="check-item"><span>🚫</span>強迫推銷讓客戶感到壓力</div>
+        <div class="check-item"><span>🚫</span>對客戶投訴態度冷漠</div>
+        <div class="check-item"><span>🚫</span>在展售區吃東西或使用手機</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCT ===================== -->
+<section id="product" class="section">
+  <h2 class="section-title">🍲 產品認識</h2>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-header">🐔</div>
+      <div class="product-body">
+        <div class="product-name">原味雞湯</div>
+        <div class="product-desc">以全雞慢火熬製，不添加味精，保留雞肉的天然鮮甜。湯色清澈金黃，口感溫潤醇厚。</div>
+        <div class="product-tags">
+          <span class="tag">無味精</span>
+          <span class="tag">天然食材</span>
+          <span class="tag">適合全家</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">🌿</div>
+      <div class="product-body">
+        <div class="product-name">藥膳雞湯</div>
+        <div class="product-desc">加入當歸、黃耆、枸杞等傳統中藥材，氣味芳香，適合補身養氣，秋冬滋補首選。</div>
+        <div class="product-tags">
+          <span class="tag">中藥材</span>
+          <span class="tag">補氣養身</span>
+          <span class="tag">秋冬首選</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">🦴</div>
+      <div class="product-body">
+        <div class="product-name">大骨雞湯</div>
+        <div class="product-desc">加入大骨一同熬製，湯頭濃郁乳白，富含膠質與鈣質，適合成長中孩童與銀髮族。</div>
+        <div class="product-tags">
+          <span class="tag">富含膠質</span>
+          <span class="tag">補鈣</span>
+          <span class="tag">老少咸宜</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">🥬</div>
+      <div class="product-body">
+        <div class="product-name">蔬菜雞湯</div>
+        <div class="product-desc">加入紅蘿蔔、玉米、高麗菜等新鮮蔬菜，湯頭清爽回甘，低鈉低脂，適合注重健康的客戶。</div>
+        <div class="product-tags">
+          <span class="tag">低鈉低脂</span>
+          <span class="tag">清爽甘甜</span>
+          <span class="tag">健康首選</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">🧄</div>
+      <div class="product-body">
+        <div class="product-name">麻油雞湯</div>
+        <div class="product-desc">以台灣頂級黑麻油爆香老薑後熬製，香氣濃郁，暖身效果佳，傳統坐月子必備。</div>
+        <div class="product-tags">
+          <span class="tag">黑麻油</span>
+          <span class="tag">暖身</span>
+          <span class="tag">月子餐</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-header">🍄</div>
+      <div class="product-body">
+        <div class="product-name">香菇雞湯</div>
+        <div class="product-desc">精選台灣乾香菇與雞肉慢熬，鮮味層次豐富，深受長輩喜愛，是年節送禮的人氣選擇。</div>
+        <div class="product-tags">
+          <span class="tag">台灣香菇</span>
+          <span class="tag">鮮味豐富</span>
+          <span class="tag">年節送禮</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 8px;">
+    <div class="card-title">🌡️ 保存與食用說明</div>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>項目</th>
+          <th>說明</th>
+          <th>注意事項</th>
+        </tr>
+        <tr>
+          <td>🧊 冷藏保存</td>
+          <td>開封前可冷藏 7 天</td>
+          <td>冷藏溫度需在 7°C 以下</td>
+        </tr>
+        <tr>
+          <td>❄️ 冷凍保存</td>
+          <td>可冷凍保存 3 個月</td>
+          <td>解凍後請勿再次冷凍</td>
+        </tr>
+        <tr>
+          <td>🔥 加熱方式</td>
+          <td>爐火加熱至沸騰即可</td>
+          <td>微波爐加熱請去除鋁箔包裝</td>
+        </tr>
+        <tr>
+          <td>⏰ 開封後</td>
+          <td>開封後冷藏請 2 天內食用完畢</td>
+          <td>開封後勿長時間置於常溫</td>
+        </tr>
+        <tr>
+          <td>🫙 包裝說明</td>
+          <td>真空包裝，無防腐劑</td>
+          <td>若包裝膨脹或破損請勿食用</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QA ===================== -->
+<section id="qa" class="section">
+  <h2 class="section-title">❓ 客戶常見問題 Q&A</h2>
+  <p style="color:var(--text-light); margin-bottom: 20px; font-size:0.9rem;">點擊問題可展開標準回覆 ↓</p>
+
+  <!-- Category: 成分與製作 -->
+  <div class="card-title" style="margin-bottom:12px;">🧪 成分與製作相關</div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>這個雞湯有沒有加味精或防腐劑？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        我們的雞湯完全不添加味精、人工色素和防腐劑，採用天然食材慢火熬製，湯頭的鮮味完全來自雞肉和食材本身。
+        <div class="script">💬 話術：「我們的雞湯只用雞肉、天然蔬菜和純淨水，完全不加味精和防腐劑，您可以安心給全家人喝！」</div>
+        <div class="tip">📌 小提醒：若客戶追問成分細節，可指向包裝背面的成分標示。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👨</span>
+      <span>雞肉是國產的嗎？用的是什麼部位？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        我們使用的是台灣本地飼養的雞，採用雞胸肉及雞骨混合熬製，確保湯頭既有豐富膠質又不過於油膩。
+        <div class="script">💬 話術：「是的，我們堅持使用台灣本地雞，品質有保障，而且我們是整隻雞混合熬製，湯頭更濃郁！」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>雞湯是現煮的嗎？還是工廠大量生產？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        我們在符合食安規定的中央廚房製作，採用傳統爐火慢熬工法，每一批都是定量製作，確保品質穩定。雖然不是現場現煮，但製作過程和家庭料理一樣用心。
+        <div class="script">💬 話術：「我們有專屬的料理中央廚房，用跟家裡一樣的工法慢熬，品質穩定有保障，比家裡煮還省時間！」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category: 飲食限制 -->
+  <div class="card-title" style="margin-bottom:12px; margin-top:24px;">🥗 飲食限制相關</div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👨</span>
+      <span>我在控制鈉的攝取，這個雞湯鹽分高嗎？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        我們的雞湯鈉含量較一般市售湯品低。建議推薦「蔬菜雞湯」或「原味雞湯」，這兩款是低鈉配方，加熱後可直接喝或作為煮麵、煮粥的湯底。
+        <div class="script">💬 話術：「我們有特別控制鈉含量，建議您試試蔬菜雞湯，清爽又健康，很多在控制飲食的客人都指定買這款！」</div>
+        <div class="tip">📌 精確鈉含量請參考包裝上的營養標示，不要隨意說出數字。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>糖尿病患者可以喝嗎？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        原味雞湯和蔬菜雞湯不含額外添加糖份，一般而言對糖尿病患者較友善，但仍建議客戶在飲用前諮詢主治醫師。
+        <div class="script">💬 話術：「我們的雞湯不另外添加糖，但每個人的狀況不同，建議您先詢問您的醫師，確認適合您的飲食需求喔！」</div>
+        <div class="tip">📌 重要：絕對不要做出「保證適合糖尿病患者」的醫療聲稱，建議諮詢醫師。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👨</span>
+      <span>有過敏原嗎？我對某些食材過敏。</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        每款產品的過敏原資訊都標示在包裝背面，請引導客戶查看。藥膳雞湯含有中藥材，麻油雞湯含有芝麻（芝麻過敏者需注意），香菇雞湯含有菇類。
+        <div class="script">💬 話術：「我們的包裝背面有詳細的過敏原標示，我帶您看一下，找最適合您的口味！」</div>
+        <div class="tip">📌 千萬不要說「不含任何過敏原」，這是錯誤且有法律風險的說法。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category: 保存與食用 -->
+  <div class="card-title" style="margin-bottom:12px; margin-top:24px;">🧊 保存與食用相關</div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>可以冷凍保存嗎？能放多久？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        未開封可冷凍保存三個月，冷藏保存七天。解凍後請儘快食用，不建議再次冷凍，以免影響口感和食安。
+        <div class="script">💬 話術：「可以冷凍喔！冷凍可以放三個月，很方便囤貨。要喝之前前一天放進冷藏解凍，加熱就可以喝了！」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👨</span>
+      <span>這個可以直接喝還是要再加水？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        直接加熱就可以喝，是原汁原味不需要再加水。也可以用來當作煮麵、煮飯、燉菜的高湯底，用途非常廣泛。
+        <div class="script">💬 話術：「不需要加水，直接加熱就可以喝了！而且也很適合當高湯，拿來煮火鍋、拌麵都超好吃！」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category: 價格與購買 -->
+  <div class="card-title" style="margin-bottom:12px; margin-top:24px;">💰 價格與購買相關</div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>這個價格好像有點貴，為什麼比超市的貴？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        我們的雞湯完全不含防腐劑和味精，使用台灣本地食材，製作工序和一般工廠批量生產不同。雖然價格高一些，但您得到的是接近家裡手工熬製的品質。
+        <div class="script">💬 話術：「我們用的是台灣本地的雞，而且完全不加防腐劑，自己在家熬這樣的湯光食材就要花不少錢，而且要熬好幾個小時，我們幫您省下這些時間！」</div>
+        <div class="tip">📌 不要說「我們比別人便宜」，而是要強調「我們的價值」。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👨</span>
+      <span>有沒有試喝？我想先試試看味道。</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        如果現場有試喝活動，主動提供試喝。若無試喝，可推薦購買最小包裝的入門款，讓客戶先試試味道。
+        <div class="script">💬 話術（有試喝）：「當然！我現在幫您倒一杯原味雞湯試試看，這是我們最受歡迎的口味！」</div>
+        <div class="script">💬 話術（無試喝）：「我們目前沒有試喝，但您可以先買一包最小份量的試試，如果喜歡再來買大包的！」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">👩</span>
+      <span>買多的話有沒有折扣？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        回答前請先確認當前的促銷方案。若有多件優惠，主動告知；若無，可說明品質保證並推薦適合的組合。
+        <div class="script">💬 話術：「我們現在有三包以上的優惠，可以幫您省下不少！您今天有想要囤幾包呢？」</div>
+        <div class="tip">📌 每次上班前先確認當日促銷方案，不要猜測或亂說折扣。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category: 投訴處理 -->
+  <div class="card-title" style="margin-bottom:12px; margin-top:24px;">🔧 投訴與問題處理</div>
+
+  <div class="qa-item">
+    <div class="qa-question" onclick="toggleQA(this)">
+      <span class="icon">😡</span>
+      <span>我上次買的雞湯喝起來怪怪的，是壞掉了嗎？</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="qa-answer">
+      <div class="qa-answer-inner">
+        1. 首先真誠道歉，表達關心。<br>
+        2. 詢問保存方式和購買日期，了解可能原因。<br>
+        3. 請客戶保留產品（包括包裝），以便確認批號。<br>
+        4. 提供退換貨或補償方案（依公司政策）。<br>
+        5. 告知已回報給品管部門。
+        <div class="script">💬 話術：「非常抱歉讓您有這樣的體驗！能告訴我您是怎麼保存和加熱的嗎？讓我幫您了解一下原因，並且幫您處理後續的問題，謝謝您願意讓我們知道！」</div>
+        <div class="tip">📌 絕對不要立即否認是產品問題，先傾聽再處理。無法當場解決的問題，記下聯絡方式，交由主管跟進。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SALES ===================== -->
+<section id="sales" class="section">
+  <h2 class="section-title">🎯 銷售話術與流程</h2>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>👋 開場打招呼（客戶靠近時）</h3>
+        <p>用熱情的笑容和眼神接觸，主動打招呼，讓客戶感到被歡迎。不要讓客戶默默走過去。</p>
+        <div class="example">「您好！歡迎來試試我們的雞湯！今天天氣很適合喝一碗熱湯喔！」</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>🔍 了解客戶需求</h3>
+        <p>先問問客戶的需求，再做推薦，而不是一開始就介紹所有產品，這樣客戶比較容易接受。</p>
+        <div class="example">「請問今天是要自己喝，還是要買來送禮呢？」<br>「家裡有長輩、小朋友、或是坐月子的媽媽嗎？我幫您挑最適合的！」</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>🍲 精準推薦（根據需求）</h3>
+        <p>根據客戶需求推薦 1-2 款最適合的產品，不要一次介紹太多，容易讓人選擇困難。</p>
+        <div class="example">「那我推薦您我們的原味雞湯，不加任何添加物，老少咸宜！」<br>「如果是要補身體，我們的藥膳雞湯超受歡迎，很多客人指定回購！」</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>✨ 強調價值（回應猶豫）</h3>
+        <p>當客戶猶豫時，強調產品帶來的具體好處，而不只是說「很好吃」。</p>
+        <div class="example">「自己熬雞湯要好幾個小時，我們幫您把時間省下來，隨時要喝加熱就可以！」<br>「這款是我們賣得最好的，很多客人買了一次就變回頭客！」</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>📦 推薦加購（搭配組合）</h3>
+        <p>在客戶決定購買後，適時推薦搭配品或大份量組合，提高客單價。</p>
+        <div class="example">「您選的原味雞湯很棒！再加這款香菇雞湯，可以換口味，我們剛好有兩包組合優惠！」</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h3>💳 結帳與道別</h3>
+        <p>確認品項數量，說明保存方式，用溫暖的話語道別，讓客戶帶著好心情離開。</p>
+        <div class="example">「一共是三包，冷藏可以放七天、冷凍可以放三個月喔！謝謝您，歡迎再來！」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px;">
+    <div class="card-title">🎁 送禮推薦話術</div>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>送禮對象</th>
+          <th>推薦款式</th>
+          <th>推薦理由</th>
+        </tr>
+        <tr>
+          <td>老人家/長輩</td>
+          <td>大骨雞湯、香菇雞湯</td>
+          <td>補鈣、鮮味濃郁，長輩最愛</td>
+        </tr>
+        <tr>
+          <td>產後媽媽</td>
+          <td>麻油雞湯、藥膳雞湯</td>
+          <td>傳統補身配方，暖身養氣</td>
+        </tr>
+        <tr>
+          <td>注重健康者</td>
+          <td>蔬菜雞湯、原味雞湯</td>
+          <td>低鈉低脂，天然無添加</td>
+        </tr>
+        <tr>
+          <td>小朋友</td>
+          <td>原味雞湯、大骨雞湯</td>
+          <td>口味溫和，補充鈣質</td>
+        </tr>
+        <tr>
+          <td>商務送禮</td>
+          <td>綜合禮盒組</td>
+          <td>多種口味，包裝精美有面子</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENARIO ===================== -->
+<section id="scenario" class="section">
+  <h2 class="section-title">🎭 情境演練</h2>
+  <p style="color:var(--text-light); margin-bottom:20px; font-size:0.9rem;">閱讀以下真實客戶對話情境，熟悉應對方式。</p>
+
+  <!-- Scenario 1 -->
+  <div class="scenario">
+    <div class="scenario-header">🎬 情境一：初次接觸的猶豫型客戶</div>
+    <div class="dialogue">
+      <div class="msg customer">
+        <div class="msg-avatar">👩</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">我先看看…（邊看邊走）</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">您好！沒關係，慢慢看！我們今天有幾款新口味，如果有任何問題我都可以幫您介紹喔！</div>
+        </div>
+      </div>
+      <div class="msg customer">
+        <div class="msg-avatar">👩</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">這個雞湯怎麼賣？</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">這款原味雞湯一包 $XXX，買三包有優惠！請問您今天是要自己喝，還是要買來送人呢？</div>
+        </div>
+      </div>
+      <div class="msg customer">
+        <div class="msg-avatar">👩</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">自己喝，想補一下身體。</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">那我推薦您試試我們的藥膳雞湯！加了當歸和黃耆，補氣暖身很適合！也可以先買一包試試味道，喜歡再回來多買喔！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 2 -->
+  <div class="scenario">
+    <div class="scenario-header">🎬 情境二：對價格有疑慮的客戶</div>
+    <div class="dialogue">
+      <div class="msg customer">
+        <div class="msg-avatar">👨</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">怎麼這麼貴？超市的雞湯才這個價格的一半。</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">您說得對，我們的價格確實高一些。不過我們用的是台灣本地雞，而且完全不加味精和防腐劑，是真的用爐火慢熬好幾個小時的！</div>
+        </div>
+      </div>
+      <div class="msg customer">
+        <div class="msg-avatar">👨</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">聽起來是不錯，但還是貴了點…</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">我完全理解！這樣好不好，您可以先買一包試試，如果覺得好喝，我們現在三包有優惠，算起來其實很划算。喝不習慣也沒有損失，怎麼樣？</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scenario 3 -->
+  <div class="scenario">
+    <div class="scenario-header">🎬 情境三：客戶投訴產品問題</div>
+    <div class="dialogue">
+      <div class="msg customer">
+        <div class="msg-avatar">😠</div>
+        <div>
+          <div class="msg-label">客戶（情緒激動）</div>
+          <div class="msg-bubble">我上次買的雞湯一打開就有怪味，根本不能喝！</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工（冷靜、有誠意）</div>
+          <div class="msg-bubble">真的非常抱歉讓您有這樣的體驗，這絕對不是我們應該有的品質。請問您還有保留那包產品嗎？</div>
+        </div>
+      </div>
+      <div class="msg customer">
+        <div class="msg-avatar">😠</div>
+        <div>
+          <div class="msg-label">客戶</div>
+          <div class="msg-bubble">有，我帶來了。</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">謝謝您特地帶過來！我幫您看一下批號，馬上回報給我們的品管部門。我先幫您換一包新的，並且請主管跟您說明後續的處理方式，這樣可以嗎？</div>
+        </div>
+      </div>
+      <div class="msg customer">
+        <div class="msg-avatar">😠</div>
+        <div>
+          <div class="msg-label">客戶（情緒緩和）</div>
+          <div class="msg-bubble">好，那我就先換一包。</div>
+        </div>
+      </div>
+      <div class="msg staff">
+        <div class="msg-avatar">😊</div>
+        <div>
+          <div class="msg-label">員工</div>
+          <div class="msg-bubble">謝謝您的耐心與諒解，您反映的問題對我們非常重要，我們一定會嚴格追查。再次為造成您的不便深感抱歉！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz" class="section">
+  <h2 class="section-title">📝 上線小測驗</h2>
+  <div class="quiz-wrapper">
+
+    <!-- Q1 -->
+    <div class="quiz-question-card active" id="q1">
+      <div class="quiz-num">第 1 題 / 共 8 題</div>
+      <div class="quiz-q-text">客戶問「這個雞湯有加味精嗎？」，以下哪個回答最正確？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '我們的產品確實不含味精，但要強調天然鮮味，不是只說「不知道」。')">我不太確定，你可以看一下包裝吧。</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 答對了！主動說明無添加，並強調天然鮮味來源，給客戶信心。')">我們完全不加味精，鮮味是來自雞肉和天然食材慢熬的！</button>
+        <button class="quiz-opt" onclick="answer(this, false, '這樣說法不夠積極，且沒有建立產品信任感。')">應該沒有吧，你買回去喝喝看就知道了。</button>
+      </div>
+      <div class="quiz-feedback" id="fb1"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(2)" id="next1" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question-card" id="q2">
+      <div class="quiz-num">第 2 題 / 共 8 題</div>
+      <div class="quiz-q-text">雞湯未開封冷凍保存，最多可以放多久？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '1 個月太短了，冷凍可以保存更久。')">1 個月</button>
+        <button class="quiz-opt" onclick="answer(this, false, '2 個月也不是正確答案，請記住是 3 個月。')">2 個月</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 正確！未開封冷凍可保存 3 個月。')">3 個月</button>
+        <button class="quiz-opt" onclick="answer(this, false, '6 個月太長了，請記住正確的保存期限。')">6 個月</button>
+      </div>
+      <div class="quiz-feedback" id="fb2"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(3)" id="next2" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question-card" id="q3">
+      <div class="quiz-num">第 3 題 / 共 8 題</div>
+      <div class="quiz-q-text">客戶說「你們的雞湯比超市貴一倍」，最好的回應方式是？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '說超市品質不好是貶低競品，這是禁忌行為。')">因為超市的品質比較差啊！</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 很棒！不否認價格，而是轉移焦點到產品價值，並提供試用降低風險。')">我完全理解！我們用台灣本地雞、不加防腐劑，您可以先試一包，喝好喝再多買！</button>
+        <button class="quiz-opt" onclick="answer(this, false, '態度消極，沒有積極回應客戶疑慮。')">那沒辦法，我們的成本就是這樣。</button>
+      </div>
+      <div class="quiz-feedback" id="fb3"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(4)" id="next3" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question-card" id="q4">
+      <div class="quiz-num">第 4 題 / 共 8 題</div>
+      <div class="quiz-q-text">客戶是要買給坐月子的媽媽，應該優先推薦哪款？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '蔬菜雞湯雖然健康，但不是坐月子的首選。')">蔬菜雞湯</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 正確！麻油雞湯是傳統坐月子配方，暖身補血，是最佳推薦。')">麻油雞湯</button>
+        <button class="quiz-opt" onclick="answer(this, false, '香菇雞湯適合年節送禮，不是坐月子的主要推薦。')">香菇雞湯</button>
+        <button class="quiz-opt" onclick="answer(this, false, '原味雞湯較為通用，但坐月子有更專屬的選擇。')">原味雞湯</button>
+      </div>
+      <div class="quiz-feedback" id="fb4"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(5)" id="next4" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question-card" id="q5">
+      <div class="quiz-num">第 5 題 / 共 8 題</div>
+      <div class="quiz-q-text">客戶問「糖尿病患者可以喝嗎？」，正確的做法是？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '這是醫療聲稱，可能有法律風險，絕對不能說。')">告訴客戶「可以，完全沒問題」</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 正確！說明產品無添加糖，同時建議諮詢醫師，這是負責任且安全的回應。')">說明產品不含添加糖，但建議先諮詢主治醫師確認</button>
+        <button class="quiz-opt" onclick="answer(this, false, '這樣太消極，沒有提供任何有用資訊。')">「我不知道，你要自己問醫生。」</button>
+      </div>
+      <div class="quiz-feedback" id="fb5"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(6)" id="next5" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-question-card" id="q6">
+      <div class="quiz-num">第 6 題 / 共 8 題</div>
+      <div class="quiz-q-text">以下哪個行為是絕對禁止的？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '主動打招呼是正確且鼓勵的行為！')">客戶靠近時主動打招呼</button>
+        <button class="quiz-opt" onclick="answer(this, false, '記錄問題後確認再回覆，這是正確處理方式。')">遇到不懂的問題先記錄，確認後再回覆客戶</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 正確！貶低競品是非常不專業的行為，會損害品牌形象。')">向客戶說其他競品品質很差</button>
+        <button class="quiz-opt" onclick="answer(this, false, '推薦搭配組合是正確的加購技巧。')">在客戶決定購買後推薦搭配組合</button>
+      </div>
+      <div class="quiz-feedback" id="fb6"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(7)" id="next6" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-question-card" id="q7">
+      <div class="quiz-num">第 7 題 / 共 8 題</div>
+      <div class="quiz-q-text">雞湯開封後，冷藏保存應在幾天內食用完畢？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 正確！開封後需冷藏並在 2 天內食用完畢。')">2 天</button>
+        <button class="quiz-opt" onclick="answer(this, false, '5 天太長了，開封後保鮮時間較短。')">5 天</button>
+        <button class="quiz-opt" onclick="answer(this, false, '7 天是未開封冷藏的保存期限，不是開封後。')">7 天</button>
+        <button class="quiz-opt" onclick="answer(this, false, '14 天太長了，開封後要盡快食用。')">14 天</button>
+      </div>
+      <div class="quiz-feedback" id="fb7"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="nextQ(8)" id="next7" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-question-card" id="q8">
+      <div class="quiz-num">第 8 題 / 共 8 題</div>
+      <div class="quiz-q-text">客戶投訴產品有問題，最優先要做的事情是？</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, '立即否認是非常糟糕的應對方式，會激怒客戶。')">立即說「不可能，我們的產品品質都很好」</button>
+        <button class="quiz-opt" onclick="answer(this, false, '叫客戶等主管來不夠積極，且沒有先表達關心。')">叫客戶等主管過來處理</button>
+        <button class="quiz-opt" onclick="answer(this, true, '✅ 非常正確！先真誠道歉、傾聽，了解情況後再提供解決方案。')">先真誠道歉並傾聽，了解情況後提供退換貨方案</button>
+        <button class="quiz-opt" onclick="answer(this, false, '給折扣不是優先步驟，且不一定是正確的解決方式。')">立即給客戶折扣來平息不滿</button>
+      </div>
+      <div class="quiz-feedback" id="fb8"></div>
+      <div class="quiz-nav">
+        <button class="btn" onclick="showScore()" id="next8" disabled>查看成績 🎉</button>
+      </div>
+    </div>
+
+    <!-- Score -->
+    <div class="quiz-score" id="quizScore">
+      <div style="font-size:3rem;">🎉</div>
+      <div>測驗完成！</div>
+      <div class="score-big" id="scoreNum">0/8</div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <br>
+      <button class="btn btn-outline" onclick="resetQuiz()" style="margin-top:16px;">🔄 重新測驗</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== CHECKLIST ===================== -->
+<section id="checklist" class="section">
+  <h2 class="section-title">✅ 上線前確認清單</h2>
+  <p style="color:var(--text-light); margin-bottom:20px; font-size:0.9rem;">勾選所有項目後，才算完成訓練、可以正式上線！</p>
+
+  <div class="card">
+    <div class="card-title">📚 知識確認</div>
+    <div class="checklist-item" id="cl1"><input type="checkbox" id="c1" onchange="updateCL('cl1','c1')"><label for="c1">我了解所有雞湯口味的特色與適合對象</label></div>
+    <div class="checklist-item" id="cl2"><input type="checkbox" id="c2" onchange="updateCL('cl2','c2')"><label for="c2">我知道雞湯的冷藏（7天）和冷凍（3個月）保存期限</label></div>
+    <div class="checklist-item" id="cl3"><input type="checkbox" id="c3" onchange="updateCL('cl3','c3')"><label for="c3">我知道開封後需在 2 天內食用完畢</label></div>
+    <div class="checklist-item" id="cl4"><input type="checkbox" id="c4" onchange="updateCL('cl4','c4')"><label for="c4">我了解常見客戶問題的標準回覆方式</label></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 銷售技巧</div>
+    <div class="checklist-item" id="cl5"><input type="checkbox" id="c5" onchange="updateCL('cl5','c5')"><label for="c5">我熟悉完整的銷售流程（打招呼→了解需求→推薦→成交）</label></div>
+    <div class="checklist-item" id="cl6"><input type="checkbox" id="c6" onchange="updateCL('cl6','c6')"><label for="c6">我知道不同對象（長輩、月子、健身、送禮）的推薦款式</label></div>
+    <div class="checklist-item" id="cl7"><input type="checkbox" id="c7" onchange="updateCL('cl7','c7')"><label for="c7">我知道當客戶嫌貴時，如何說明產品價值</label></div>
+    <div class="checklist-item" id="cl8"><input type="checkbox" id="c8" onchange="updateCL('cl8','c8')"><label for="c8">我了解如何推薦加購來提高客單價</label></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ 注意事項</div>
+    <div class="checklist-item" id="cl9"><input type="checkbox" id="c9" onchange="updateCL('cl9','c9')"><label for="c9">我知道不能說「不含任何過敏原」，需引導客戶看標示</label></div>
+    <div class="checklist-item" id="cl10"><input type="checkbox" id="c10" onchange="updateCL('cl10','c10')"><label for="c10">我知道不能做出醫療聲稱（例如保證適合糖尿病患者）</label></div>
+    <div class="checklist-item" id="cl11"><input type="checkbox" id="c11" onchange="updateCL('cl11','c11')"><label for="c11">我知道絕對不能貶低競品或其他品牌</label></div>
+    <div class="checklist-item" id="cl12"><input type="checkbox" id="c12" onchange="updateCL('cl12','c12')"><label for="c12">我知道遇到投訴要先道歉傾聽，再提供解決方案</label></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 測驗成績</div>
+    <div class="checklist-item" id="cl13"><input type="checkbox" id="c13" onchange="updateCL('cl13','c13')"><label for="c13">我已完成上線小測驗（建議達到 6 題以上）</label></div>
+    <div class="checklist-item" id="cl14"><input type="checkbox" id="c14" onchange="updateCL('cl14','c14')"><label for="c14">主管已確認我的銷售話術演練通過</label></div>
+  </div>
+
+  <div id="allDoneMsg" style="display:none; background:linear-gradient(135deg,#4CAF50,#66BB6A); color:white; border-radius:var(--radius); padding:30px; text-align:center; margin-top:20px;">
+    <div style="font-size:3rem;">🎊</div>
+    <h2 style="margin:12px 0 8px;">恭喜完成所有訓練！</h2>
+    <p>你已準備好上線，歡迎加入樂廚食玩銷售團隊！</p>
+  </div>
+</section>
+
+<footer>
+  © 樂廚食玩｜雞湯銷售教育訓練手冊｜僅供內部員工使用
+</footer>
+
+<script>
+// ===== TAB =====
+const tabVisited = new Set(['intro']);
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  tabVisited.add(id);
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== PROGRESS =====
+const allTabs = ['intro','product','qa','sales','scenario','quiz','checklist'];
+function updateProgress() {
+  const pct = Math.round((tabVisited.size / allTabs.length) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = '學習進度：' + pct + '%';
+}
+
+// ===== QA ACCORDION =====
+function toggleQA(el) {
+  el.classList.toggle('open');
+  const answer = el.nextElementSibling;
+  answer.classList.toggle('open');
+}
+
+// ===== QUIZ =====
+let score = 0;
+let currentQ = 1;
+
+function answer(btn, isCorrect, msg) {
+  const q = btn.closest('.quiz-question-card');
+  const opts = q.querySelectorAll('.quiz-opt');
+  const fb = q.querySelector('.quiz-feedback');
+  const nextBtn = q.querySelector('.btn');
+
+  opts.forEach(o => o.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.className = 'quiz-feedback show correct';
+    fb.textContent = msg;
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'quiz-feedback show wrong';
+    fb.textContent = '❌ ' + msg;
+    // highlight correct
+    opts.forEach(o => {
+      if (o.getAttribute('onclick').includes('true')) {
+        o.classList.add('correct');
+      }
+    });
+  }
+  nextBtn.disabled = false;
+}
+
+function nextQ(n) {
+  document.getElementById('q' + (n-1)).classList.remove('active');
+  document.getElementById('q' + n).classList.add('active');
+  currentQ = n;
+}
+
+function showScore() {
+  document.getElementById('q8').classList.remove('active');
+  const scoreDiv = document.getElementById('quizScore');
+  scoreDiv.classList.add('show');
+  document.getElementById('scoreNum').textContent = score + ' / 8';
+  let msg = '';
+  if (score >= 7) msg = '🏆 優秀！你已充分準備好上線！';
+  else if (score >= 5) msg = '👍 不錯！建議再複習幾個單元後上線。';
+  else msg = '📚 繼續加油！請再複習一遍後重新測驗。';
+  document.getElementById('scoreMsg').textContent = msg;
+}
+
+function resetQuiz() {
+  score = 0;
+  currentQ = 1;
+  document.getElementById('quizScore').classList.remove('show');
+  document.querySelectorAll('.quiz-question-card').forEach((q, i) => {
+    q.classList.remove('active');
+    q.querySelectorAll('.quiz-opt').forEach(o => {
+      o.classList.remove('correct','wrong');
+      o.disabled = false;
+    });
+    const fb = q.querySelector('.quiz-feedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+    q.querySelector('.btn').disabled = true;
+  });
+  document.getElementById('q1').classList.add('active');
+}
+
+// ===== CHECKLIST =====
+function updateCL(itemId, cbId) {
+  const item = document.getElementById(itemId);
+  const cb = document.getElementById(cbId);
+  item.classList.toggle('done', cb.checked);
+
+  const allCBs = document.querySelectorAll('.checklist-item input[type=checkbox]');
+  const allChecked = Array.from(allCBs).every(c => c.checked);
+  document.getElementById('allDoneMsg').style.display = allChecked ? 'block' : 'none';
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
